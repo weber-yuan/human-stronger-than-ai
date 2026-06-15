@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>問題規格書｜人比 AI 兇</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background:#e8e6e1; font-family:"Noto Sans TC",sans-serif; color:#1a1a1a; line-height:1.7; display:flex; justify-content:center; padding:40px 20px; }
+  #capture { width:900px; background:#f7f6f3; padding:48px 54px 64px; }
+  .download-btn { position:fixed; top:20px; right:20px; z-index:10; border:0; border-radius:10px; padding:10px 18px; color:#fff; background:#2947a9; font-weight:700; cursor:pointer; box-shadow:0 5px 18px #2947a955; }
+  .eyebrow { color:#2947a9; font-weight:900; letter-spacing:.08em; font-size:13px; }
+  h1 { margin:8px 0 12px; font-size:38px; line-height:1.25; }
+  .thesis { font-size:19px; font-weight:700; color:#30384e; padding:18px 20px; margin:22px 0 28px; border-left:5px solid #f05a47; background:#fff; border-radius:0 12px 12px 0; }
+  .meta { color:#777; font-size:13px; padding-bottom:24px; border-bottom:2px solid #ddd8d0; }
+  section { margin-top:34px; }
+  .section-head { display:flex; gap:13px; align-items:center; margin-bottom:13px; }
+  .num { width:42px; height:42px; display:grid; place-items:center; border-radius:12px; background:#2947a9; color:#fff; font-weight:900; }
+  h2 { font-size:22px; }
+  .box { background:#fff; border:1px solid #dedad3; border-radius:14px; padding:20px 22px; }
+  .row { padding:13px 0; border-bottom:1px solid #eeeae4; }
+  .row:last-child { border-bottom:0; }
+  .label { display:inline-block; min-width:76px; color:#777; font-size:13px; font-weight:700; vertical-align:top; }
+  .text { display:inline-block; width:calc(100% - 82px); vertical-align:top; }
+  .tag { display:inline-block; padding:3px 9px; border-radius:6px; margin-right:8px; font-size:12px; font-weight:900; }
+  .p1 { color:#b5265d; background:#ffe2ed; }
+  .p2 { color:#9a6500; background:#fff0c8; }
+  .id { color:#2947a9; font-weight:900; font-family:monospace; margin-right:8px; }
+  ul, ol { padding-left:22px; }
+  li { margin:7px 0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:12px 10px; border-bottom:1px solid #e8e3dc; }
+  th { color:#777; font-size:12px; }
+  tr.recommend { background:#eef2ff; color:#203b95; font-weight:700; }
+  .formula { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; text-align:center; margin:12px 0; }
+  .formula > div { background:#f4f6fd; border:1px solid #dce3fb; border-radius:12px; padding:16px; }
+  .formula .plus { border:0; background:transparent; font-size:26px; font-weight:900; color:#f05a47; }
+  .timeline { counter-reset:step; }
+  .step { position:relative; padding:0 0 20px 42px; }
+  .step::before { counter-increment:step; content:counter(step); position:absolute; left:0; top:0; width:27px; height:27px; display:grid; place-items:center; border-radius:50%; background:#2947a9; color:#fff; font-weight:900; font-size:13px; }
+  .step::after { content:""; position:absolute; left:13px; top:30px; bottom:3px; width:2px; background:#ddd8d0; }
+  .step:last-child::after { display:none; }
+  .step strong { display:block; margin-bottom:3px; }
+  .warning { color:#9a3e18; }
+  .footer { margin-top:38px; padding-top:18px; border-top:2px solid #ddd8d0; color:#777; font-size:12px; }
+  @media (max-width:760px) {
+    body { padding:0; }
+    #capture { width:100%; padding:28px 20px 44px; }
+    h1 { font-size:30px; }
+    .download-btn { position:static; margin:12px; }
+    .formula { grid-template-columns:1fr; }
+    .formula .plus { padding:0; }
+    .label,.text { display:block; width:100%; }
+    .label { margin-bottom:4px; }
+  }
+  @media print { body{background:#fff;padding:0}.download-btn{display:none}#capture{width:100%} }
+</style>
+</head>
+<body>
+<button class="download-btn" onclick="downloadPNG()">下載 PNG</button>
+<main id="capture">
+  <div class="eyebrow">RIGHTPROBLEM COACH · 問題結構化分析</div>
+  <h1>人比 AI 兇：AI 使用第一原則</h1>
+  <div class="meta">產生時間：2026-06-15 16:01　｜　問題層級：AI 治理與人機分工　｜　複雜度：高</div>
+  <div class="thesis">人比 AI 兇，指人在使用 AI 時保留目的、價值、授權、停止、驗收與責任的最終治理權；AI 則在清楚邊界內取得足夠的執行自主性。</div>
+
+  <section>
+    <div class="section-head"><div class="num">01</div><h2>問題定義</h2></div>
+    <div class="box">
+      <div class="row"><span class="label">表面問題</span><span class="text">AI 比人懂得多、做得快，使用者容易把答案、路徑與責任一起交出去。</span></div>
+      <div class="row"><span class="label">根本問題</span><span class="text">缺少一套清楚的人機治理契約。人不知道哪些權力必須保留，哪些執行權可以授予 AI，以及如何對授權後的結果負責。</span></div>
+      <div class="row"><span class="label">5 Whys</span><span class="text">人被 AI 帶著走，因為流暢答案容易被視為正確；會直接接受答案，因為缺少判準；缺少判準，因為問題、價值與風險尚未被定義；未先定義，因為把 AI 當答案機；最終根因是使用者仍停留在工具使用者，而非治理者與負責人的角色。</span></div>
+      <div class="row"><span class="label">精準重構</span><span class="text">我們要解決的問題，是如何讓不具備所有專業知識的人，仍能治理能力高於自己的 AI，取得槓桿，同時保留決策主權、風險控制與責任歸屬。</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="num">02</div><h2>目標</h2></div>
+    <div class="box">
+      <div class="row"><span class="tag p1">P1</span>定義 5 項不可外包的人類治理權：目標與價值、授權與路徑邊界、介入與停止、驗收與發布、解釋取捨與責任。</div>
+      <div class="row"><span class="tag p1">P1</span>定義 AI 的合理自主空間：AI 可在授權範圍內探索、選擇工具、拆分子任務、重試與提出替代方案。</div>
+      <div class="row"><span class="tag p2">P2</span>把 6 項管理能力整理成可操作的方法：上下文管理、任務拆解、人機分工、模型路由、錯誤診斷、經驗沉澱。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="num">03</div><h2>限制條件</h2></div>
+    <div class="box">
+      <div class="row"><span class="id">CN-01</span>人無法在每個專業領域檢查 AI 的全部推理細節，治理必須依靠證據、交叉驗證、風險分級與外部檢查器。</div>
+      <div class="row"><span class="id">CN-02</span>生成式 AI 具有非確定性。相同指令可能產生不同結果，因此只能提高可控性，不能承諾零錯誤。</div>
+      <div class="row"><span class="id">CN-03</span>最終責任會隨法律、組織角色與使用場景分配。個人可以承擔發布與採用責任，但無法單方面承擔平台、資料來源或組織制度的全部責任。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="num">04</div><h2>障礙</h2></div>
+    <div class="box">
+      <div class="row"><span class="id">OB-01</span><strong>把主權誤解成逐步控制</strong><br>根因：把管理等同於指定每一步。影響：AI 自主性消失，人重新成為執行瓶頸。</div>
+      <div class="row"><span class="id">OB-02</span><strong>把專業知識誤解成治理資格</strong><br>根因：認為只有比 AI 懂才有資格判斷。影響：使用者因害羞或不懂而放棄追問、要求證據與設定風險邊界。</div>
+      <div class="row"><span class="id">OB-03</span><strong>把「博士等級」當成穩定能力標籤</strong><br>根因：以知識廣度取代任務可靠性評估。影響：忽略幻覺、時效、工具錯誤與領域差異。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="num">05</div><h2>成功標準</h2></div>
+    <div class="box">
+      <ol>
+        <li>聽眾能在 30 秒內說出一句核心原則：人決定目的、邊界與驗收，AI 決定授權範圍內的執行方法，人承擔採用結果。</li>
+        <li>面對一個 AI 任務，聽眾能標記 5 項人類治理權，並寫出至少 1 個停止條件與 2 個驗收證據。</li>
+        <li>聽眾能區分治理與微管理：人設定結果契約與升級條件，AI 保有局部路徑選擇權。</li>
+        <li>異常情境下，聽眾不以 AI 說的或 AI 做錯了作為最終解釋，而能定位到上下文、拆解、路由、工具、模型或評估標準。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="num">06</div><h2>建議方案</h2></div>
+    <div class="box" style="padding:0;overflow:hidden">
+      <table>
+        <thead><tr><th>方案</th><th>核心框架</th><th>優點</th><th>主要風險</th></tr></thead>
+        <tbody>
+          <tr class="recommend"><td>治理主權模型</td><td>5 項治理權 + 6 項管理能力</td><td>兼顧責任與 AI 自主性，適合作為第一原則</td><td>需要清楚解釋授權邊界</td></tr>
+          <tr><td>老闆與員工模型</td><td>老闆定方向，專業員工執行</td><td>直覺、容易在直播傳播</td><td>容易被理解成權威、命令與微管理</td></tr>
+          <tr><td>人類全面審核模型</td><td>AI 每一步都由人批准</td><td>高風險單次任務較容易控管</td><td>無法規模化，且外行可能審錯細節</td></tr>
+        </tbody>
+      </table>
+      <div style="padding:18px 20px">
+        <div class="formula">
+          <div><strong>人類治理主權</strong><br>目的、價值、風險、驗收、責任</div>
+          <div class="plus">＋</div>
+          <div><strong>AI 執行自主</strong><br>探索、工具、方法、子任務、重試</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="num">07</div><h2>實施計畫</h2></div>
+    <div class="box timeline">
+      <div class="step"><strong>固定核心命題</strong>將口號定義為治理主權，而非智力比較或語氣強弱。</div>
+      <div class="step"><strong>建立雙層框架</strong>第一層講 5 項不可外包的治理權；第二層講 6 項可訓練的 AI 管理能力。</div>
+      <div class="step"><strong>加入一個陌生領域案例</strong>以財務、法律或醫療資訊示範：人不懂全部細節，仍可透過分工、證據與關卡治理。</div>
+      <div class="step"><strong>轉成直播簡報</strong>用 10 至 12 頁完成：衝突、重構、五權、六能力、案例、檢查表與行動句。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="num">08</div><h2>排除範圍</h2></div>
+    <div class="box">
+      <ul>
+        <li>不比較人類與 AI 的通用智力高低。</li>
+        <li>不主張所有 AI 執行步驟都必須由人逐項批准。</li>
+        <li>不把 AI 擬人化成具有法律責任、道德責任或公司職位的主體。</li>
+        <li>不以博士等級作為可靠性保證；每項任務仍依風險與證據判定。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="num">09</div><h2>風險與假設</h2></div>
+    <div class="box">
+      <div class="row"><strong>假設 A：</strong>目標聽眾主要是一般知識工作者、創作者與個人工作室，而非高風險自動化系統的專業治理團隊。</div>
+      <div class="row"><strong>假設 B：</strong>人比 AI 兇是一個記憶鉤子，正式內容需要立即將兇翻譯為主權、邊界、判斷與責任。</div>
+      <div class="row warning"><strong>風險 1：</strong>老闆比喻可能強化上對下控制。修正方式：明確加入 AI 在邊界內自主執行，管理者負責設計系統而非遙控每一步。</div>
+      <div class="row warning"><strong>風險 2：</strong>人要負全責可能掩蓋供應商、組織與制度責任。修正方式：在個人使用層表述為人對採用、發布與授權負最終責任。</div>
+      <div class="row warning"><strong>風險 3：</strong>完全管理權容易被理解成掌握所有資訊。修正方式：改為最終治理權，並承認治理依靠專業分工與可核驗證據。</div>
+    </div>
+  </section>
+
+  <div class="footer">
+    建議正式定義：人比 AI 兇，指人在使用 AI 時保留目的、價值、授權、停止、驗收與責任的最終治理權；AI 則在清楚邊界內取得足夠的執行自主性。
+  </div>
+</main>
+<script>
+function downloadPNG(){
+  const button=document.querySelector(".download-btn");
+  button.style.display="none";
+  html2canvas(document.getElementById("capture"),{scale:2,useCORS:true,backgroundColor:"#f7f6f3"})
+    .then(canvas=>{
+      const link=document.createElement("a");
+      link.download="問題規格書_人比AI兇.png";
+      link.href=canvas.toDataURL("image/png");
+      link.click();
+      button.style.display="block";
+    })
+    .catch(()=>{button.style.display="block";});
+}
+</script>
+</body>
+</html>
